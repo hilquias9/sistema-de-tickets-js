@@ -2,9 +2,13 @@ const parameters=new URLSearchParams(window.location.search)
 const ticketId=parameters.get("id")
 const initialTicket={}
 async function getTicketInfo(id) {
-    const ticket= await fetch(`https://6abae78c5b549d818d62b557.mockapi.io/api/v1/tickets/${id}`)
-    const info=ticket.json()
-    return info
+    const tickets= await fetch("https://6abae78c5b549d818d62b557.mockapi.io/api/v1/tickets")
+    const ticketsInfo=await tickets.json()
+    for (const ticket of await ticketsInfo){
+        if (ticket["id"]===id&&ticket["type"]=="new_ticket"){
+            return ticket
+        }
+    }
 }
 const ticketData=getTicketInfo(ticketId)
 ticketData.then(ticket=>{
@@ -21,7 +25,6 @@ form.addEventListener("submit",async function (event) {
     const action=event.submitter.name
     console.log(action)
     if (action==="edit"){
-
         const title=document.getElementById("title")
         const description=document.getElementById("description")
         const ticketData={title:title.value,description:description.value}
