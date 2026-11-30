@@ -37,7 +37,7 @@ async function getAnswer() {
     <form id="my-form" method="post" action="https://6abae78c5b549d818d62b557.mockapi.io/api/v1/tickets">
         <div class="my-answer">
             <textarea id="my-textarea" class="my-answer-text" placeholder="Responda aqui..." maxlength=1000 
-            name="my-answer"></textarea>
+            name="my-answer" type="text" required></textarea>
             <button type="submit">Enviar</button>
         </div>
     </form>    
@@ -50,6 +50,9 @@ getAnswers.then(myAnswer=>{
     event.preventDefault()
     const textarea=document.getElementById("my-textarea")
     const text=textarea.value
+    if (text.trim()===""){
+        return alert("Envie uma mensagem válida!")
+    }
     const date=new Date()
     const brazilDate=date.toLocaleString("pt-br")
     const data={"type": "answer","username": "João","answer":text,"ticket_id":ticketId,"date":brazilDate}
