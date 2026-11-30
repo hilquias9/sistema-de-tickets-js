@@ -9,7 +9,7 @@ async function getAnswer() {
     const response=await fetch("https://6abae78c5b549d818d62b557.mockapi.io/api/v1/tickets")
     const data=await response.json()
     const frame=document.querySelector(".frame")
-    for(info in data){
+    for(const info in data){
         if(info["type"]==="answer"){
             frame.innerHTML+=`
             <div class="answer">
