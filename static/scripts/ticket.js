@@ -10,10 +10,18 @@ async function getAnswer() {
     const data=await response.json()
     const frame=document.querySelector(".frame")
     for(const info in data){
-        if(info["type"]==="answer"){
+        if(info["type"]==="new_ticket"&&info["ticket_id"]===ticketId){
+            frame.innerHTML+=`
+            <div class="question">
+                <h1 class="title">${info["title"]}</h1>
+                <h1 class="description">${info["description"]}</h1>
+            </div>
+            `
+        }
+        if(info["type"]==="answer"&&info["ticket_id"]===ticketId){
             frame.innerHTML+=`
             <div class="answer">
-                <h1> ${info["username"]}:${info["text"]}</h1>
+                <h1> ${info["username"]}: ${info["text"]}</h1>
             </div>
             `
         }
