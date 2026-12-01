@@ -10,7 +10,6 @@ data.then(dataInfo=>{
     const frame=document.querySelector(".frame")
     for (const ticket of dataInfo){
         if (ticket["type"]=="new_ticket"){
-
             console.log(ticket)
             frame.innerHTML+=`
             <div class="ticket">

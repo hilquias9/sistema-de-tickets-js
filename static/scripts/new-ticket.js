@@ -17,21 +17,23 @@ formTicket.addEventListener("submit",async function (event) {
             const tickets=await fetch("https://6abae78c5b549d818d62b557.mockapi.io/api/v1/tickets")
             const ticketsData=await tickets.json()
             for (const ticket of await ticketsData){
-                if (data[title]===ticket[title]&&data[date]===ticket[date]){
+                if (data["title"]===ticket["title"]&&data["date"]===ticket["date"]){
+                    
                     data["ticket_id"]=ticket["id"]
+                    const newResponse=await fetch(`https://6abae78c5b549d818d62b557.mockapi.io/api/v1/tickets/${data["ticket_id"]}`,{
+                        method:"PUT",
+                        headers:{"Content-Type":"application/json"},
+                        body:JSON.stringify(data)
+                    })
+                    if(newResponse.status==200){
+                        alert("Tíquete enviado com sucesso!")
+                        break
+                    }
+                    else{
+                        alert("Ocorreu um erro ao enviar o tíquete!")
+                        console.log(newResponse.status)
+                        break
                 }
-                const newResponse=await fetch(`https://6abae78c5b549d818d62b557.mockapi.io/api/v1/tickets/${ticket["id"]}`,{
-                    method:"PUT",
-                    headers:{"Content-Type":"application/json"},
-                    body:JSON.stringify(data)
-                })
-                if(newResponse.status==200){
-                    alert("Tíquete enviado com sucesso!")
-                }
-                else{
-                    alert("Ocorreu um erro ao enviar o tíquete!")
-                    console.log(response.status)
-                break
         }
             }   
             window.location.href="/static/templates/my-tickets.html"

@@ -6,6 +6,7 @@ async function getTicketInfo(id) {
     const ticketsInfo=await tickets.json()
     for (const ticket of await ticketsInfo){
         if (ticket["id"]===id&&ticket["type"]=="new_ticket"){
+            console.log("TICKET ENCONTRADO: ",ticket)
             return ticket
         }
     }
