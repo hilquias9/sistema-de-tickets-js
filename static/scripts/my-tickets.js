@@ -14,7 +14,7 @@ data.then(dataInfo=>{
             frame.innerHTML+=`
             <div class="ticket">
                 <h1 class=title> <a href="/static/templates/ticket.html?id=${ticket.id}">${ticket.title}</a> 
-                    <a href="/static/templates/edit-ticket.html?id=${ticket.id}">🔧</a></h1>
+                    <a href="/static/templates/edit-ticket.html?id=${ticket.id}" title="Editar"><p>✏️Editar</p></a></h1>
                 <h1 class=description> ${ticket.description}</h1>
             </div>
             `
