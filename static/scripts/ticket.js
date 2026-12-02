@@ -65,6 +65,7 @@ getAnswers.then(myAnswer=>{
         })
         if(response.status==201){
             alert("RESPOSTA ENVIADA COM SUCESSO!")
+            window.location.reload()
         }
         else{
             alert("Ocorreu um erro ao enviar a resposta!")
