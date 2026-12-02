@@ -18,14 +18,14 @@ async function getAnswer() {
             </div>
             `
         }
-        if(info["type"]==="answer"&&info["ticket_id"]===ticketId&&info["username"]==="Técnico"){
+        if(info["type"]==="answer"&&info["ticket_id"]===ticketId&&info["username"]==="João"){
             frame.innerHTML+=`
             <div class="answer">
                 <h1> ${info["username"]}: ${"\n",info["answer"]}</h1>
             </div>
             `
         }
-        else if(info["type"]==="answer"&&info["ticket_id"]===ticketId&&info["username"]==="João"){
+        else if(info["type"]==="answer"&&info["ticket_id"]===ticketId&&info["username"]==="Técnico"){
             frame.innerHTML+=`
             <div class="user-answer">
                 <h1> ${info["username"]}: ${"\n",info["answer"]}</h1>
