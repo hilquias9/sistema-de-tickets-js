@@ -1,0 +1,56 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body{
+    background-color: #333a41;
+}
+header{
+    width: 100vw;
+    height: 80px;
+    background-color: #7d4698;
+    display: flex;
+    align-content: center;
+    align-items: center;
+}
+.header-return{
+    margin-left: 05vw;
+}
+.header-return a{
+    color: white;
+    text-decoration: none;
+}
+.frame{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+.ticket{
+    width: 25vw;
+    height: 100px;
+    background-color: #59316B;
+    border-radius: 10px;
+    color: white;
+    overflow-y: auto;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+}
+.title{
+    background-color: white;
+    text-align: center;
+    color: #7d4698;
+}
+.description{
+    background-color: #59316B;
+    margin-left: 5%;
+    margin-right: 5%;
+    font-size: 20px;
+}
+a{
+    text-decoration: none;
+}
