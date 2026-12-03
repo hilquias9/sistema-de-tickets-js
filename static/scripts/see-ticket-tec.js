@@ -55,7 +55,7 @@ getAnswers.then(myAnswer=>{
     }
     const date=new Date()
     const brazilDate=date.toLocaleString("pt-br")
-    const data={"type": "answer","username": "Técnico","answer":text,"ticket_id":ticketId,"date":brazilDate}
+    const data={"type": "answer","username": "Técnico","answer":text,"ticket_id":ticketId,"date":brazilDate,"role":"technician"}
     async function sendAnswer() {
         console.log(data)
         const response=await fetch("https://6abae78c5b549d818d62b557.mockapi.io/api/v1/tickets",{

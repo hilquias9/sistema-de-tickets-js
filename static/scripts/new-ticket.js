@@ -5,7 +5,7 @@ formTicket.addEventListener("submit",async function (event) {
     async function sendTicket(title,description) {
         const date=new Date()
         const dateBrazil=date.toLocaleString("pt-BR")
-        const data={title:title,description:description,type:"new_ticket",username:"João",date:dateBrazil}
+        const data={title:title,description:description,type:"new_ticket",username:"João",date:dateBrazil,role:"user"}
         const response = await fetch("https://6abae78c5b549d818d62b557.mockapi.io/api/v1/tickets", {
             method:"POST",
             headers:{
