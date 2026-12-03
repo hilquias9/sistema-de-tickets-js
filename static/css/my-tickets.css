@@ -51,6 +51,10 @@ header{
     margin-right: 5%;
     font-size: 20px;
 }
+.description a{
+        color: white;
+    text-decoration: none;
+}
 a{
     text-decoration: none;
 }
