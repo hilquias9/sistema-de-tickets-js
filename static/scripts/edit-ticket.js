@@ -33,33 +33,41 @@ form.addEventListener("submit",async function (event) {
             return alert("Não houve modificação!")
         }
         else{
-            async function EditedTicket(ticketData){
-                const connection= await fetch(`https://6abae78c5b549d818d62b557.mockapi.io/api/v1/tickets/${ticketId}`,{
-                    method:"PUT",
-                    headers:{"Content-Type":"Application/json"},
-                    body:JSON.stringify(ticketData)
-                })
-                if (connection.status==200){
-                    alert("Tíquete alterado com sucesso!")
-                    window.location.href="/static/templates/my-tickets.html"
+            const absolutely=confirm("Tem certeza que deseja editar o tíquete? ")
+            if (absolutely){
+
+                async function EditedTicket(ticketData){
+                    const connection= await fetch(`https://6abae78c5b549d818d62b557.mockapi.io/api/v1/tickets/${ticketId}`,{
+                        method:"PUT",
+                        headers:{"Content-Type":"Application/json"},
+                        body:JSON.stringify(ticketData)
+                    })
+                    if (connection.status==200){
+                        alert("Tíquete alterado com sucesso!")
+                        window.location.href="/static/templates/my-tickets.html"
+                    }
+                    else{
+                        alert("Ocorreu um erro ao alterar o tíquete!")
+                    }
                 }
-                else{
-                    alert("Ocorreu um erro ao alterar o tíquete!")
-                }
+                await EditedTicket(ticketData)
             }
-            await EditedTicket(ticketData)
         }
     }
     else if(action==="delete"){
-        const deleteTicket=await fetch (`https://6abae78c5b549d818d62b557.mockapi.io/api/v1/tickets/${ticketId}`,{
-            method:"DELETE"
-        })
-        if (deleteTicket.status==200){
-            alert("Tíquete deletado com sucesso!")
-            window.location.href="/static/templates/my-tickets.html"
-        }
-        else{
-            alert("Ocorreu um erro ao deletar o tíquete!")
-        }
+         const absolutely=confirm("Tem certeza que deseja deletar o tíquete? ")
+            if (absolutely){
+
+                const deleteTicket=await fetch (`https://6abae78c5b549d818d62b557.mockapi.io/api/v1/tickets/${ticketId}`,{
+                    method:"DELETE"
+                })
+                if (deleteTicket.status==200){
+                    alert("Tíquete deletado com sucesso!")
+                    window.location.href="/static/templates/my-tickets.html"
+                }
+                else{
+                    alert("Ocorreu um erro ao deletar o tíquete!")
+                }
+            }
     }
 })
