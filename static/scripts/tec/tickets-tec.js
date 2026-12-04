@@ -13,7 +13,7 @@ data.then(dataInfo=>{
             console.log(ticket)
             frame.innerHTML+=`
             <div class="ticket">
-                <h1 class=title> <a href="/static/templates/see-ticket-tec.html?id=${ticket.id}">${ticket.title}</a></h1>
+                <h1 class=title> <a href="/static/templates/tec/see-ticket-tec.html?id=${ticket.id}">${ticket.title}</a></h1>
                 <h1 class=description> ${ticket.description}</h1>
             </div>
             `
