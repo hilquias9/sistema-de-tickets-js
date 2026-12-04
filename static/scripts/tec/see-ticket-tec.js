@@ -64,7 +64,6 @@ getAnswers.then(myAnswer=>{
             body:JSON.stringify(data)
         })
         if(response.status==201){
-            const ticketTitle=await getTicketInfo(ticketId) 
             const notification={"type":"notification","username":"Técnico","date":brazilDate,"role":"technician","title":ticketTitle["title"],"ticket_id":ticketId,"tag":"unread"}
             const notiResponse=await fetch("https://6abae78c5b549d818d62b557.mockapi.io/api/v1/tickets",{
             method:"POST",
