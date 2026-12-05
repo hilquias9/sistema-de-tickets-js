@@ -63,7 +63,7 @@ form.addEventListener("submit",async function (event) {
                 })
                 if (deleteTicket.status==200){
                     alert("Tíquete deletado com sucesso!")
-                    window.location.href="/static/templates/my-tickets.html"
+                    window.location.href="/static/user/templates/my-tickets.html"
                 }
                 else{
                     alert("Ocorreu um erro ao deletar o tíquete!")
