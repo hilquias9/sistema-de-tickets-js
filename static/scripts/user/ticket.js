@@ -1,5 +1,17 @@
 const parameters=new URLSearchParams(window.location.search)
 const ticketId=parameters.get("id")
+const notificationId=parameters.get("notification")
+if (notificationId){
+    async function setNotificationAsRead(notification_id) {
+        const putApi = await fetch(`https://6abae78c5b549d818d62b557.mockapi.io/api/v1/tickets/${notification_id}`,{
+            method:"PUT",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({"tag":"read"})
+        })
+    }
+    setNotificationAsRead(notificationId)
+}
+
 async function getTicketInfo(id) {
     const response= await fetch(`https://6abae78c5b549d818d62b557.mockapi.io/api/v1/tickets/${id}`)
     const data=await response.json()

@@ -1,5 +1,6 @@
 const parameters=new URLSearchParams(window.location.search)
 const ticketId=parameters.get("id")
+let ticketTitle=""
 async function getTicketInfo(id) {
     const response= await fetch(`https://6abae78c5b549d818d62b557.mockapi.io/api/v1/tickets/${id}`)
     const data=await response.json()
@@ -11,6 +12,7 @@ async function getAnswer() {
     const frame=document.querySelector(".frame")
     for(const info of data){
         if(info["type"]==="new_ticket"&&info["ticket_id"]===ticketId){
+            ticketTitle=info["title"]
             frame.innerHTML+=`
             <div class="question">
                 <h1 class="title">${info["title"]}</h1>
@@ -64,7 +66,7 @@ getAnswers.then(myAnswer=>{
             body:JSON.stringify(data)
         })
         if(response.status==201){
-            const notification={"type":"notification","username":"Técnico","date":brazilDate,"role":"technician","title":ticketTitle["title"],"ticket_id":ticketId,"tag":"unread"}
+            const notification={"type":"notification","username":"Técnico","date":brazilDate,"role":"technician","title":ticketTitle,"ticket_id":ticketId,"tag":"unread"}
             const notiResponse=await fetch("https://6abae78c5b549d818d62b557.mockapi.io/api/v1/tickets",{
             method:"POST",
             headers:{"Content-Type":"application/json"},

@@ -9,7 +9,7 @@ async function getNotifications() {
     const notifications=[]
     for(const datajson of await dataString){
         if (datajson["type"]==="notification"){
-            notifications.push({"username":datajson["username"],"date":datajson["date"],"title":datajson["title"],"ticket_id":datajson["ticket_id"],"notification_id":datajson["id"]})
+            notifications.push({"username":datajson["username"],"date":datajson["date"],"title":datajson["title"],"ticket_id":datajson["ticket_id"],"notification_id":datajson["id"],"tag":datajson["tag"]})
         }
     }
     return notifications
@@ -17,14 +17,26 @@ async function getNotifications() {
 
 const execute= getNotifications()
 execute.then(data=>{
-    for (let i=0;i!=data.length;i++){
-        frame.innerHTML+=`
-        <div class="unread-notification">
-        <a href="/static/templates/user/ticket.html?id=${data[i]["ticket_id"]}">
-            <p>${data[i]["date"]}</p>
-            <p>${data[i]["username"]} escreveu uma resposta referente ao tíquete ${data[i]["title"].toUpperCase()}</p>
-        </a>
-        </div>
-        `
+    for (let i=data.length-1;i>=0;i--){
+        if(data[i]["tag"]==="unread"){
+            frame.innerHTML+=`
+            <div class="unread-notification">
+            <a href="/static/templates/user/ticket.html?id=${data[i]["ticket_id"]}&notification=${data[i]["notification_id"]}">
+                <p>${data[i]["date"]}</p>
+                <p>${data[i]["username"]} escreveu uma resposta referente ao tíquete ${data[i]["title"].toUpperCase()}</p>
+            </a>
+            </div>
+            `
+        }
+        else if(data[i]["tag"]==="read"){
+            frame.innerHTML+=`
+            <div class="read-notification">
+            <a href="/static/templates/user/ticket.html?id=${data[i]["ticket_id"]}&notification=${data[i]["notification_id"]}">
+                <p>${data[i]["date"]}</p>
+                <p>${data[i]["username"]} escreveu uma resposta referente ao tíquete ${data[i]["title"].toUpperCase()}</p>
+            </a>
+            </div>
+            `
+        }
     }
 })
