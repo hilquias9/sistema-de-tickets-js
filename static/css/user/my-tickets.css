@@ -45,6 +45,9 @@ header{
     text-align: center;
     color: #7d4698;
 }
+.title a{
+    color:#7d4698;
+}
 .description{
     background-color: #59316B;
     margin-left: 5%;
@@ -57,6 +60,7 @@ header{
 }
 a{
     text-decoration: none;
+
 }
 p{
     font-size: 15px;

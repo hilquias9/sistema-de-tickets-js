@@ -54,3 +54,6 @@ header{
 a{
     text-decoration: none;
 }
+.title a{
+    color: #7d4698;
+}
