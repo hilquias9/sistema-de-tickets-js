@@ -38,6 +38,7 @@ header{
     justify-content: center;
     align-items: center;
     transition: 1s;
+    color: #7d4698
 }
 .link-model-ticket{
     text-decoration: none;
@@ -48,5 +49,4 @@ header{
     height: 11vw;
     font-size: 20px;
     box-shadow:  0 0 20px #7d4698;
-    color: #7d4698;
 }
