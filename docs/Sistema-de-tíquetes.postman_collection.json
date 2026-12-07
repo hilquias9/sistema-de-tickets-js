@@ -1,0 +1,130 @@
+{
+  "info": {
+    "_postman_id": "1547e67b-8c4d-40d1-87e2-7ebb7cfcaa66",
+    "name": "Sistema de tíquetes",
+    "description": "# 🎫 API - Sistema de Gerenciamento de Tiquetes\n\nAPI usada pelo sistema de tiquetes, hospedada no **MockAPI.io**. Todos os registros (tiquetes, respostas e notificações) ficam no mesmo recurso `tickets` e são diferenciados pelo campo `type`.\n\n**Base URL:** `https://6abae78c5b549d818d62b557.mockapi.io/api/v1`\n\n> 💡 Dica: crie uma variável de coleção `base_url` com o valor acima e use `{{base_url}}/tickets` nas requisições. \n  \n\n---\n\n## 📋 Endpoints\n\n| Método | Rota | Descrição |\n| --- | --- | --- |\n| GET | `/tickets` | Lista todos os registros |\n| GET | `/tickets/:id` | Busca um registro pelo id |\n| POST | `/tickets` | Cria um registro (tiquete, resposta ou notificação) |\n| PUT | `/tickets/:id` | Atualiza um registro existente |\n| DELETE | `/tickets/:id` | Remove um registro |\n\n---\n\n## 🔹 GET - Listar registros\n\n`GET {{base_url}}/tickets`\n\nRetorna todos os registros. Para filtrar, use query params:\n\n- `?type=new_ticket` → só tiquetes\n    \n- `?ticket_id=1` → registros de um tiquete\n    \n- `?type=notification&tag=read` → notificações lidas\n    \n\n## 🔹 GET - Buscar por id\n\n`GET {{base_url}}/tickets/1`\n\n## 🔹 POST - Criar registro\n\n`POST {{base_url}}/tickets`  \nHeader: `Content-Type: application/json`\n\n**Novo tiquete (****`new_ticket`****):**\n\n``` json\n{\n  \"title\": \"Computador não liga\",\n  \"description\": \"O computador da sala 2 não liga desde ontem.\",\n  \"type\": \"new_ticket\",\n  \"username\": \"João\",\n  \"date\": \"04/12/2026, 19:26:50\",\n  \"role\": \"user\",\n  \"ticket_id\": \"1\"\n}\n\n ```\n\n**Resposta do técnico (****`answer`****):**\n\n``` json\n{\n  \"type\": \"answer\",\n  \"username\": \"Técnico\",\n  \"answer\": \"Pode me enviar mais detalhes?\",\n  \"ticket_id\": \"1\",\n  \"date\": \"04/12/2026, 19:30:22\",\n  \"role\": \"technician\"\n}\n\n ```\n\n**Notificação (****`notification`****):**\n\n``` json\n{\n  \"type\": \"notification\",\n  \"username\": \"Técnico\",\n  \"date\": \"04/12/2026, 19:30:22\",\n  \"role\": \"technician\",\n  \"title\": \"Computador não liga\",\n  \"ticket_id\": \"1\"\n}\n\n ```\n\n## 🔹 PUT - Atualizar registro\n\n`PUT {{base_url}}/tickets/:id`  \nHeader: `Content-Type: application/json`\n\nEnvie no body os campos que deseja alterar.\n\n**Editar um tiquete:**\n\n``` json\n{\n  \"title\": \"Computador não liga (atualizado)\",\n  \"description\": \"Além de não ligar, faz um barulho estranho.\"\n}\n\n ```\n\n**Marcar uma notificação como lida:**\n\n``` json\n{\n  \"tag\": \"read\"\n}\n\n ```\n\n## 🔹 DELETE - Remover registro\n\n`DELETE {{base_url}}/tickets/:id`\n\nRemove o registro com o id informado e retorna o registro removido.\n\n---\n\n## 🧩 Campos\n\n| Campo | Tipo | Descrição |\n| --- | --- | --- |\n| id | String | Identificador único gerado pelo MockAPI |\n| title | String | Título do tiquete |\n| description | String | Descrição do problema |\n| type | String | `new_ticket`, `answer` ou `notification` |\n| username | String | Nome do usuário ou técnico |\n| date | String | Data e horário do registro |\n| role | String | `user` ou `technician` |\n| ticket_id | String | Tiquete ao qual o registro pertence |\n| answer | String | Conteúdo da resposta do técnico |\n| tag | String | `read` marca uma notificação como lida |",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58165138",
+    "_collection_link": "https://go.postman.co/collection/58165138-1547e67b-8c4d-40d1-87e2-7ebb7cfcaa66?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Busca todos os registros",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://6abae78c5b549d818d62b557.mockapi.io/api/v1/tickets",
+          "protocol": "https",
+          "host": [
+            "6abae78c5b549d818d62b557",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "tickets"
+          ]
+        },
+        "description": "**Lista todos os registros**"
+      },
+      "response": []
+    },
+    {
+      "name": "Busca um registro específico",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://6abae78c5b549d818d62b557.mockapi.io/api/v1/tickets/{id}",
+          "protocol": "https",
+          "host": [
+            "6abae78c5b549d818d62b557",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "tickets",
+            "{id}"
+          ]
+        },
+        "description": "**Busca um registro específico**"
+      },
+      "response": []
+    },
+    {
+      "name": "Adiciona um registro",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://6abae78c5b549d818d62b557.mockapi.io/api/v1/tickets",
+          "protocol": "https",
+          "host": [
+            "6abae78c5b549d818d62b557",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "tickets"
+          ]
+        },
+        "description": "**Cria um registro (tiquete, resposta ou notificação)**"
+      },
+      "response": []
+    },
+    {
+      "name": "Edita um registro",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "https://6abae78c5b549d818d62b557.mockapi.io/api/v1/tickets/{id}",
+          "protocol": "https",
+          "host": [
+            "6abae78c5b549d818d62b557",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "tickets",
+            "{id}"
+          ]
+        },
+        "description": "**Edita um registro (tiquete, resposta ou notificação)**"
+      },
+      "response": []
+    },
+    {
+      "name": "Apaga um registro",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://6abae78c5b549d818d62b557.mockapi.io/api/v1/tickets/{id}",
+          "protocol": "https",
+          "host": [
+            "6abae78c5b549d818d62b557",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "tickets",
+            "{id}"
+          ]
+        },
+        "description": "**Apaga um registro (tiquete, resposta ou notificação)**"
+      },
+      "response": []
+    }
+  ]
+}
