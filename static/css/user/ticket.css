@@ -59,26 +59,20 @@ header{
     overflow-wrap: break-word;
 
 }
-.answer{
-    font-size: 10px;
-    background-color: #F8F9FA;
-    border-radius: 10px;
-    width: 90vw;
-    margin-bottom: 1vw;
-    flex-direction: row;
-    box-sizing: border-box;
-    overflow-wrap: break-word;
-    margin-top: 0.5vw;
-    margin-bottom: 0.5vw;
-    padding: 20px;
-}
-.my-answer-text{
-    resize: none;
-    field-sizing: content;
-    width: 90vw;
+.my-answer{
     display: flex;
     flex-direction: column;
+    gap: 10px;
+    max-width: 60vw;
+}
+.my-answer-text{
+    display: flex;
+    flex-direction: column;
+    resize: none;
+    field-sizing: content;
     padding: 20px;
+    border-radius: 10px;
+    max-width: 90vw;
 
 }
 button{
@@ -88,6 +82,7 @@ button{
     border: none;
     margin-top: 5px;
     border-radius: 5px;
+    min-width: 80px;
 }
 button:hover{
     background-color: rgb(163, 255, 72);
