@@ -1,76 +1,128 @@
-🎫 Sistema de Gerenciamento de Tiquetes
+<div align="center">
 
-<p align="center">
-<img src="https://img.shields.io/badge/Projeto-Sistema%20de%20Tiquetes-blue?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow?style=for-the-badge" />
-</p>
+# 🎫 Sistema de Gerenciamento de Tiquetes
 
-📌 Sobre o projeto
+**Abra, acompanhe e resolva solicitações de suporte técnico de forma simples e organizada.**
 
-O Sistema de Gerenciamento de Tiquetes é uma aplicação desenvolvida com HTML, CSS e JavaScript, cujo objetivo é facilitar a abertura, o gerenciamento e o acompanhamento de solicitações de suporte técnico.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![MockAPI](https://img.shields.io/badge/MockAPI.io-5C6BC0?style=for-the-badge&logo=icloud&logoColor=white)
 
-A aplicação possui dois tipos de usuários: usuário comum e técnico, cada um com permissões específicas dentro do sistema.
+</div>
 
-Os dados são armazenados e gerenciados por meio da API MockAPI.io, utilizada como banco de dados simulado durante o desenvolvimento do projeto.
+---
 
-👥 Tipos de usuários
-👤 Usuário comum (user)
+## 📑 Sumário
 
-Responsável por abrir solicitações e acompanhar o atendimento dos seus problemas.
+- [Sobre o projeto](#-sobre-o-projeto)
+- [Tipos de usuários](#-tipos-de-usuários)
+- [Tecnologias](#-tecnologias-utilizadas)
+- [Estrutura dos dados](#-estrutura-dos-dados)
+- [Exemplos de registros](#-exemplos-de-registros)
+- [Como executar](#-como-executar)
+- [Observações](#-observações)
 
-Permissões:
+---
 
-➕ Criar novos tiquetes.
-🔎 Visualizar seus tiquetes.
-✏️ Editar tiquetes criados por ele.
-🗑️ Remover tiquetes.
-💬 Conversar com o técnico por meio de mensagens.
-🧑‍💻 Técnico (technician)
+## 📖 Sobre o projeto
 
-Responsável por visualizar as solicitações e prestar suporte aos usuários.
+O **Sistema de Gerenciamento de Tiquetes** é uma aplicação web desenvolvida com **HTML, CSS e JavaScript** que permite a **abertura, o gerenciamento e o acompanhamento** de solicitações de suporte técnico.
 
-Permissões:
+A aplicação possui **dois perfis de acesso**, cada um com permissões específicas, e utiliza a API **MockAPI.io** como banco de dados simulado para o desenvolvimento do projeto.
 
-📋 Visualizar os tiquetes.
-💬 Responder aos tiquetes enviados pelos usuários.
-🤝 Interagir com os usuários por meio das respostas.
-🛠️ Tecnologias utilizadas
-Tecnologia	Finalidade
-🌐 HTML5	Estrutura da aplicação.
-🎨 CSS3	Estilização e organização visual.
-⚙️ JavaScript	Funcionalidades e comunicação com a API.
-🔗 MockAPI.io	Armazenamento e gerenciamento dos dados.
-🗂️ Tema e campos
+---
 
-O recurso utilizado no MockAPI.io armazena os dados referentes aos tiquetes, respostas e notificações.
+## 👥 Tipos de usuários
 
-Os registros são diferenciados pelo campo type, que determina a finalidade de cada informação armazenada.
+<table>
+<tr>
+<td width="50%" valign="top">
 
-📑 Tabela de campos
-Nome	Tipo	Opções / Descrição
-🆔 id	String	Identificador único do registro.
-📝 title	String	Título do tiquete.
-📄 description	String	Descrição do problema informado pelo usuário.
-🔖 type	String	new_ticket, answer ou notification.
-👤 username	String	Nome do usuário ou técnico responsável pela ação.
-📅 date	String	Data e horário do registro.
-🛡️ role	String	user ou technician.
-🔗 ticket_id	String	Identificador do tiquete ao qual o registro pertence.
-💬 answer	String	Conteúdo da resposta enviada pelo técnico.
-🔔 tag	String	read (notificação marcada como lida).
-🔍 Tipos de registro
+### 🙋 Usuário comum (`user`)
 
-O campo type determina qual é a finalidade de cada registro armazenado na API.
+- ✅ Criar novos tiquetes
+- ✅ Visualizar seus tiquetes
+- ✅ Editar tiquetes criados por ele
+- ✅ Remover tiquetes
+- ✅ Conversar com o técnico responsável por meio de respostas
 
-Tipo	Significado
-🎫 new_ticket	Representa a criação de um novo tiquete.
-💬 answer	Representa uma resposta enviada pelo técnico.
-🔔 notification	Representa uma notificação relacionada a um tiquete.
-📌 Exemplos de registros
+</td>
+<td width="50%" valign="top">
 
-🎫 1. Criação de um tiquete
+### 🛠️ Técnico (`technician`)
 
-json
+Responsável pelo atendimento das solicitações. Atualmente pode:
+
+- ✅ Visualizar os tiquetes
+- ✅ Responder aos tiquetes enviados pelos usuários
+- ✅ Interagir com os usuários por meio das respostas
+
+</td>
+</tr>
+</table>
+
+---
+
+## 🧰 Tecnologias utilizadas
+
+| Tecnologia | Função no projeto |
+| :--- | :--- |
+| **HTML5** | Estrutura da aplicação |
+| **CSS3** | Estilização e organização visual |
+| **JavaScript** | Funcionalidades e comunicação com a API |
+| **MockAPI.io** | API para armazenar e consultar os dados |
+
+---
+
+## 🗄️ Estrutura dos dados
+
+O recurso do MockAPI.io armazena **tiquetes, respostas e notificações** no mesmo lugar. Os registros são diferenciados pelo campo `type`, que define o tipo de informação armazenada.
+
+### Campos do recurso
+
+| Campo | Tipo | Descrição |
+| :--- | :---: | :--- |
+| `id` | `String` | Identificador único do registro, gerado pelo MockAPI |
+| `title` | `String` | Título do tiquete |
+| `description` | `String` | Descrição do problema informado pelo usuário |
+| `type` | `String` | `new_ticket`, `answer` ou `notification` |
+| `username` | `String` | Nome do usuário ou técnico responsável pela ação |
+| `date` | `String` | Data e horário do registro |
+| `role` | `String` | `user` ou `technician` |
+| `ticket_id` | `String` | Identificador do tiquete ao qual o registro pertence |
+| `answer` | `String` | Conteúdo da resposta enviada pelo técnico |
+| `tag` | `String` | `read` (identifica uma notificação marcada como lida) |
+
+### Tipos de registro
+
+| Tipo | Finalidade | Campos principais |
+| :--- | :--- | :--- |
+| 🆕 `new_ticket` | Criação de um novo tiquete | `title`, `description` |
+| 💬 `answer` | Resposta enviada pelo técnico ao usuário | `answer` |
+| 🔔 `notification` | Notificação relacionada a um tiquete | `tag` |
+
+### Como os registros se relacionam
+
+Todos os registros ficam no mesmo recurso. O campo `id` identifica cada registro individualmente, enquanto o `ticket_id` liga respostas e notificações ao seu tiquete.
+
+```mermaid
+flowchart LR
+    T["🆕 new_ticket<br/>ticket_id: 1"]
+    A["💬 answer<br/>ticket_id: 1"]
+    N["🔔 notification<br/>ticket_id: 1"]
+    T --- A
+    T --- N
+```
+
+---
+
+## 🧪 Exemplos de registros
+
+<details>
+<summary><b>🆕 Tiquete (<code>new_ticket</code>)</b></summary>
+
+```json
 {
   "id": "1",
   "title": "teste",
@@ -81,11 +133,14 @@ json
   "role": "user",
   "ticket_id": "1"
 }
+```
 
+</details>
 
-💬 2. Resposta de um técnico
+<details>
+<summary><b>💬 Resposta de um técnico (<code>answer</code>)</b></summary>
 
-json
+```json
 {
   "id": "2",
   "type": "answer",
@@ -95,11 +150,14 @@ json
   "date": "04/12/2026, 19:30:22",
   "role": "technician"
 }
+```
 
+</details>
 
-🔔 3. Notificação
+<details>
+<summary><b>🔔 Notificação (<code>notification</code>)</b></summary>
 
-json
+```json
 {
   "id": "3",
   "type": "notification",
@@ -110,28 +168,40 @@ json
   "ticket_id": "1",
   "tag": "read"
 }
+```
 
-🔗 Organização dos dados
+</details>
 
-Todos os registros são armazenados no mesmo recurso da API MockAPI.io.
+---
 
-A relação entre tiquetes, mensagens e notificações é estabelecida por meio do campo ticket_id.
+## 🚀 Como executar
 
-Dessa forma:
+```bash
+# 1. Clone o repositório
+git clone https://github.com/SEU-USUARIO/NOME-DO-REPOSITORIO.git
 
-🎫 O id identifica individualmente cada registro.
-🔗 O ticket_id identifica o tiquete relacionado.
-💬 As respostas são associadas ao tiquete correspondente.
-🔔 As notificações também são vinculadas ao tiquete correspondente.
-⚠️ Observações
-📌 Os campos podem variar conforme o tipo de registro armazenado.
-🎫 Um registro new_ticket representa a abertura de uma solicitação.
-💬 Um registro answer representa uma mensagem enviada pelo técnico.
-🔔 Um registro notification representa uma notificação relacionada ao tiquete.
-🗄️ A API MockAPI.io é utilizada como armazenamento simulado para fins acadêmicos.
+# 2. Entre na pasta do projeto
+cd NOME-DO-REPOSITORIO
 
-<p align="center">
-💙 <strong>Projeto desenvolvido para fins educacionais.</strong>
-<br />
-🚀 Em constante desenvolvimento!
-</p>
+# 3. Abra o arquivo index.html no navegador
+```
+
+> 💡 Configure no código a URL do seu recurso no **MockAPI.io** para que a aplicação consiga salvar e consultar os dados.
+
+---
+
+## 📝 Observações
+
+- Os campos podem variar conforme o tipo de registro armazenado.
+- `new_ticket` representa a abertura de uma solicitação.
+- `answer` representa uma mensagem enviada pelo técnico.
+- `notification` representa uma notificação relacionada ao tiquete.
+- O MockAPI.io é utilizado como armazenamento simulado, **para fins acadêmicos**.
+
+---
+
+<div align="center">
+
+Feito com 💙 para fins acadêmicos
+
+</div>
