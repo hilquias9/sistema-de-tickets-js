@@ -21,7 +21,7 @@ execute.then(data=>{
         if(data[i]["tag"]==="unread"){
             frame.innerHTML+=`
             <div class="unread-notification">
-            <a href="/static/templates/user/ticket.html?id=${data[i]["ticket_id"]}&notification=${data[i]["notification_id"]}">
+            <a href="../../templates/user/ticket.html?id=${data[i]["ticket_id"]}&notification=${data[i]["notification_id"]}">
                 <p>${data[i]["date"]}</p>
                 <p>${data[i]["username"]} escreveu uma resposta referente ao tíquete ${data[i]["title"].toUpperCase()}</p>
             </a>
@@ -31,7 +31,7 @@ execute.then(data=>{
         else if(data[i]["tag"]==="read"){
             frame.innerHTML+=`
             <div class="read-notification">
-            <a href="/static/templates/user/ticket.html?id=${data[i]["ticket_id"]}&notification=${data[i]["notification_id"]}">
+            <a href="../../templates/user/ticket.html?id=${data[i]["ticket_id"]}&notification=${data[i]["notification_id"]}">
                 <p>${data[i]["date"]}</p>
                 <p>${data[i]["username"]} escreveu uma resposta referente ao tíquete ${data[i]["title"].toUpperCase()}</p>
             </a>

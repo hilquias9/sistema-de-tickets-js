@@ -36,7 +36,7 @@ formTicket.addEventListener("submit",async function (event) {
                 }
         }
             }   
-            window.location.href="/static/templates/user/my-tickets.html"
+            window.location.href="../../templates/user/my-tickets.html"
         }
         else{
             alert("Ocorreu um erro ao enviar o tíquete!")

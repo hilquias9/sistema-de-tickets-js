@@ -14,9 +14,9 @@ data.then(dataInfo => {
         if (dataInfo[ticket].type == "new_ticket") {
             frame.innerHTML += `
                                 <div class="ticket">
-                <h1 class=title> <a href="/static/templates/user/ticket.html?id=${dataInfo[ticket].id}">${dataInfo[ticket].title}</a> 
-                    <a href="/static/templates/user/edit-ticket.html?id=${dataInfo[ticket].id}" title="Editar"><p>✏️Editar</p></a></h1>
-                <h1 class=description> <a href="/static/templates/user/ticket.html?id=${dataInfo[ticket].id}">${dataInfo[ticket].description}</a></h1>
+                <h1 class=title> <a href="../../templates/user/ticket.html?id=${dataInfo[ticket].id}">${dataInfo[ticket].title}</a> 
+                    <a href="../../templates/user/edit-ticket.html?id=${dataInfo[ticket].id}" title="Editar"><p>✏️Editar</p></a></h1>
+                <h1 class=description> <a href="../../templates/user/ticket.html?id=${dataInfo[ticket].id}">${dataInfo[ticket].description}</a></h1>
             </div>
             `
         }
@@ -31,9 +31,9 @@ data.then(dataInfo => {
                 if (dataInfo[ticket].type == "new_ticket") {
                     filteredTickets.innerHTML += `
                                 <div class="ticket">
-                <h1 class=title> <a href="/static/templates/user/ticket.html?id=${dataInfo[ticket].id}">${dataInfo[ticket].title}</a> 
-                    <a href="/static/templates/user/edit-ticket.html?id=${dataInfo[ticket].id}" title="Editar"><p>✏️Editar</p></a></h1>
-                <h1 class=description> <a href="/static/templates/user/ticket.html?id=${dataInfo[ticket].id}">${dataInfo[ticket].description}</a></h1>
+                <h1 class=title> <a href="../../templates/user/ticket.html?id=${dataInfo[ticket].id}">${dataInfo[ticket].title}</a> 
+                    <a href="../../templates/user/edit-ticket.html?id=${dataInfo[ticket].id}" title="Editar"><p>✏️Editar</p></a></h1>
+                <h1 class=description> <a href="../../templates/user/ticket.html?id=${dataInfo[ticket].id}">${dataInfo[ticket].description}</a></h1>
             </div>
             `
                 }
@@ -48,9 +48,9 @@ data.then(dataInfo => {
                             ticketsList.push(ticketAnswered["id"])
                             filteredTickets.innerHTML += `
                                     <div class="ticket">
-                    <h1 class=title> <a href="/static/templates/user/ticket.html?id=${ticketAnswered["id"]}">${ticketAnswered["title"]}</a> 
-                        <a href="/static/templates/user/edit-ticket.html?id=${ticketAnswered["id"]}" title="Editar"><p>✏️Editar</p></a></h1>
-                    <h1 class=description> <a href="/static/templates/user/ticket.html?id=${ticketAnswered["id"]}">${ticketAnswered["description"]}</a></h1>
+                    <h1 class=title> <a href="../../templates/user/ticket.html?id=${ticketAnswered["id"]}">${ticketAnswered["title"]}</a> 
+                        <a href="../../templates/user/edit-ticket.html?id=${ticketAnswered["id"]}" title="Editar"><p>✏️Editar</p></a></h1>
+                    <h1 class=description> <a href="../../templates/user/ticket.html?id=${ticketAnswered["id"]}">${ticketAnswered["description"]}</a></h1>
                 </div>
                 `
                         }
@@ -65,9 +65,9 @@ data.then(dataInfo => {
                     console.log(ticket)
                     frame.innerHTML += `
             <div class="ticket">
-                <h1 class=title> <a href="/static/templates/user/ticket.html?id=${ticket.id}">${ticket.title}</a> 
-                    <a href="/static/templates/user/edit-ticket.html?id=${ticket.id}" title="Editar"><p>✏️Editar</p></a></h1>
-                <h1 class=description> <a href="/static/templates/user/ticket.html?id=${ticket.id}">${ticket.description}</a></h1>
+                <h1 class=title> <a href="../../templates/user/ticket.html?id=${ticket.id}">${ticket.title}</a> 
+                    <a href="../../templates/user/edit-ticket.html?id=${ticket.id}" title="Editar"><p>✏️Editar</p></a></h1>
+                <h1 class=description> <a href="../../templates/user/ticket.html?id=${ticket.id}">${ticket.description}</a></h1>
             </div>
             `
                 }
@@ -92,9 +92,9 @@ data.then(dataInfo => {
                     console.log(answeredTickets)
                     frame.innerHTML += `
             <div class="ticket">
-                <h1 class=title> <a href="/static/templates/user/ticket.html?id=${ticket.id}">${ticket.title}</a> 
-                    <a href="/static/templates/user/edit-ticket.html?id=${ticket.id}" title="Editar"><p>✏️Editar</p></a></h1>
-                <h1 class=description> <a href="/static/templates/user/ticket.html?id=${ticket.id}">${ticket.description}</a></h1>
+                <h1 class=title> <a href="../../templates/user/ticket.html?id=${ticket.id}">${ticket.title}</a> 
+                    <a href="../../templates/user/edit-ticket.html?id=${ticket.id}" title="Editar"><p>✏️Editar</p></a></h1>
+                <h1 class=description> <a href="../../templates/user/ticket.html?id=${ticket.id}">${ticket.description}</a></h1>
             </div>
             `
                 }
