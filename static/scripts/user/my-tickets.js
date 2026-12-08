@@ -40,11 +40,12 @@ data.then(dataInfo => {
             }
         }
         else if (selectValue === "answered") {
+            let ticketsList = []
             for (let ticket = 0; ticket <= dataInfo.length - 1; ticket++) {
-                console.log("entrei no for")
                 if (dataInfo[ticket].type == "answer") {
                     for (const ticketAnswered of dataInfo) {
-                        if (ticketAnswered["id"] === dataInfo[ticket].ticket_id) {
+                        if (ticketAnswered["id"] === dataInfo[ticket].ticket_id && !ticketsList.includes(ticketAnswered["id"])) {
+                            ticketsList.push(ticketAnswered["id"])
                             filteredTickets.innerHTML += `
                                     <div class="ticket">
                     <h1 class=title> <a href="/static/templates/user/ticket.html?id=${ticketAnswered["id"]}">${ticketAnswered["title"]}</a> 
@@ -52,11 +53,8 @@ data.then(dataInfo => {
                     <h1 class=description> <a href="/static/templates/user/ticket.html?id=${ticketAnswered["id"]}">${ticketAnswered["description"]}</a></h1>
                 </div>
                 `
-
                         }
-
                     }
-                    break
                 }
             }
         }
@@ -86,11 +84,12 @@ data.then(dataInfo => {
                             answeredTickets.push(ticketAnswered["id"])
                         }
                     }
-                    break
+
                 }
             }
             for (const ticket of dataInfo) {
-                if (!answeredTickets.includes(ticket.id) && ticket["type"] === "new_ticket") {
+                if (!answeredTickets.includes(ticket["id"]) && ticket["type"] === "new_ticket") {
+                    console.log(answeredTickets)
                     frame.innerHTML += `
             <div class="ticket">
                 <h1 class=title> <a href="/static/templates/user/ticket.html?id=${ticket.id}">${ticket.title}</a> 
