@@ -242,7 +242,7 @@ cd NOME-DO-REPOSITORIO
 
 - Os campos podem variar conforme o tipo de registro armazenado.
 - `new_ticket` representa a abertura de uma solicitação.
-- `answer` representa uma mensagem enviada pelo técnico.
+- `answer` representa uma mensagem enviada pelo técnico ou usuário comum.
 - `notification` representa uma notificação relacionada ao tiquete.
 - O MockAPI.io é utilizado como armazenamento simulado, **para fins acadêmicos**.
 
