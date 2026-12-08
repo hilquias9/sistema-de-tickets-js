@@ -13,7 +13,18 @@
         </div>
     </header>
     <section class="frame">
+        <form id="form-filter">
+            <label for="filter">
+                <select name="filter" id="filter" required>
+                    <option value="old" selected>Selecione...</option>
+                    <option value="newest">Recentes</option>
+                    <option value="answered">Respondidos</option>
+                    <option value="not-answered">Não respondidos</option>
+                </select>
+            </label>
+        </form>
     </section>
+    <section class="filtered-tickets"></section>
     <script src="/static/scripts/user/my-tickets.js"></script>
 </body>
 </html>
