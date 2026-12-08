@@ -111,3 +111,30 @@ p{
     font-size: 14px;
     
 }
+
+@media(max-width:480px){
+    .filtered-tickets{
+        display: flex;
+        flex-direction: column;
+    }
+    .title{
+        font-size: 16px;
+    }
+    .title a p{
+        font-size: 10px;
+    }
+    .description{
+        display: none;
+        background-color: #333a41;
+    }
+    .ticket{
+        background-color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        width: 300px;
+        max-width: 300px;
+    }
+}
