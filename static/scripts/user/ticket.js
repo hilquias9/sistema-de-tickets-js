@@ -21,6 +21,7 @@ async function getAnswer() {
     const response=await fetch("https://6abae78c5b549d818d62b557.mockapi.io/api/v1/tickets")
     const data=await response.json()
     const frame=document.querySelector(".frame")
+    const frameAnswers=document.querySelector(".frame-answers")
     for(const info of data){
         if(info["type"]==="new_ticket"&&info["ticket_id"]===ticketId){
             frame.innerHTML+=`
@@ -31,21 +32,21 @@ async function getAnswer() {
             `
         }
         if(info["type"]==="answer"&&info["ticket_id"]===ticketId&&info["username"]==="Técnico"){
-            frame.innerHTML+=`
+            frameAnswers.innerHTML+=`
             <div class="answer">
                 <h1> ${info["username"]}: ${"\n",info["answer"]}</h1>
             </div>
             `
         }
-        else if(info["type"]==="answer"&&info["ticket_id"]===ticketId&&info["username"]==="João"){
-            frame.innerHTML+=`
+        else if(info["type"]==="answer"&&info["ticket_id"]===ticketId&&info["username"]==="UsuarioTeste"){
+            frameAnswers.innerHTML+=`
             <div class="user-answer">
                 <h1> ${info["username"]}: ${"\n",info["answer"]}</h1>
             </div>
             `
         }
     }
-    frame.innerHTML+=`
+    frameAnswers.innerHTML+=`
     <form id="my-form" method="post" action="https://6abae78c5b549d818d62b557.mockapi.io/api/v1/tickets">
         <div class="my-answer">
             <textarea id="my-textarea" class="my-answer-text" placeholder="Responda aqui..." maxlength=1000 
@@ -67,7 +68,7 @@ getAnswers.then(myAnswer=>{
     }
     const date=new Date()
     const brazilDate=date.toLocaleString("pt-br")
-    const data={"type": "answer","username": "João","answer":text,"ticket_id":ticketId,"date":brazilDate}
+    const data={"type": "answer","username": "UsuarioTeste","answer":text,"ticket_id":ticketId,"date":brazilDate}
     async function sendAnswer() {
         console.log(data)
         const response=await fetch("https://6abae78c5b549d818d62b557.mockapi.io/api/v1/tickets",{

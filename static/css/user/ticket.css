@@ -58,12 +58,14 @@ header{
     text-align: center;
     box-sizing: border-box;
     overflow-wrap: break-word;
+    text-align: justify;
 
 }
 .my-answer{
     display: flex;
     flex-direction: column;
     gap: 10px;
+    width: fit-content;
     max-width: 60vw;
 }
 .my-answer-text{
@@ -76,24 +78,29 @@ header{
     max-width: 90vw;
 
 }
-button{
-    width: 80px;
+ button{
+    width: 60px;
     height: 40px;
-    transition: 1s;
     border: none;
     margin-top: 5px;
-    border-radius: 5px;
-    min-width: 80px;
+    border-radius: 10px;
+    background-color: white;
+    transition: 1s;
+    color: #7d4698;
 }
 button:hover{
-    background-color: rgb(163, 255, 72);
+    background-color: #7d4698;
+    color: white;
+    width: 75px;
+    height: 45px;
+    font-size: 14px;
 }
 .user-answer{
     font-size: 10px;
     background-color: #59316B;
     color: white;
     border-radius: 10px;
-    width: 90vw;
+    max-width: 90vw;
     margin-bottom: 1vw;
     flex-direction: row;
     box-sizing: border-box;
@@ -101,4 +108,23 @@ button:hover{
     margin-top: 0.5vw;
     margin-bottom: 0.5vw;
     padding: 20px;
+    width: fit-content;
+}
+.answer{
+    font-size: 10px;
+    background-color: #59316B;
+    color: white;
+    border-radius: 10px;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+    margin-top: 0.5vw;
+    margin-bottom: 0.5vw;
+    padding: 20px;
+    width: fit-content;
+}
+.frame-answers{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    margin-left: 5%;
 }
