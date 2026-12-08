@@ -63,10 +63,11 @@ header{
 }
 .my-answer{
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     gap: 10px;
     width: fit-content;
     max-width: 60vw;
+    align-items: self-end;
 }
 .my-answer-text{
     display: flex;
@@ -87,6 +88,7 @@ header{
     background-color: white;
     transition: 1s;
     color: #7d4698;
+    min-width: 60px;
 }
 button:hover{
     background-color: #7d4698;

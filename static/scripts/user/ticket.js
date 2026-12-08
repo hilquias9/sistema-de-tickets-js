@@ -51,7 +51,7 @@ async function getAnswer() {
         <div class="my-answer">
             <textarea id="my-textarea" class="my-answer-text" placeholder="Responda aqui..." maxlength=1000 
             name="my-answer" type="text" required></textarea>
-            <button type="submit">Enviar</button>
+            <button type="submit">Enviar →</button>
         </div>
     </form>    
     `
