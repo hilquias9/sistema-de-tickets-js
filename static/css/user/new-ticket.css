@@ -71,3 +71,17 @@ label{
     margin: 5px;
     color: white;
 }
+@media(max-width:480px){
+    .frame{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .new-ticket input{
+    width: 300px;
+    }
+    .criar-textarea{
+    resize: none;
+    width: 300px;
+    }
+}
