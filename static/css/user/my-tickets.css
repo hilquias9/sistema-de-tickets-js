@@ -95,3 +95,19 @@ p{
     overflow-wrap: break-word;
     margin: 5px;
 }
+#filter option{
+    background-color: #59316B;
+    color: white;
+    height: 20px;
+}
+#filter{
+    background-color: white;
+    border-radius: 10px;
+    height: 40px;
+    width: 150px;
+    text-align: center;
+    border: 2px solid #7d4698;
+    color: #7d4698;
+    font-size: 14px;
+    font-weight: bolder;
+}
