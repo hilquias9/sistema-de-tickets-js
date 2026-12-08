@@ -9,14 +9,14 @@ const data = getData()
 data.then(dataInfo => {
     const selectFilter = document.getElementById("filter")
     const frame = document.querySelector(".filtered-tickets")
-    for (const ticket of dataInfo) {
-        if (ticket["type"] == "new_ticket") {
-            console.log(ticket)
+    for (let ticket = dataInfo.length - 1; ticket >= 0; ticket--) {
+        console.log("entrei no for")
+        if (dataInfo[ticket].type == "new_ticket") {
             frame.innerHTML += `
-            <div class="ticket">
-                <h1 class=title> <a href="/static/templates/user/ticket.html?id=${ticket.id}">${ticket.title}</a> 
-                    <a href="/static/templates/user/edit-ticket.html?id=${ticket.id}" title="Editar"><p>✏️Editar</p></a></h1>
-                <h1 class=description> <a href="/static/templates/user/ticket.html?id=${ticket.id}">${ticket.description}</a></h1>
+                                <div class="ticket">
+                <h1 class=title> <a href="/static/templates/user/ticket.html?id=${dataInfo[ticket].id}">${dataInfo[ticket].title}</a> 
+                    <a href="/static/templates/user/edit-ticket.html?id=${dataInfo[ticket].id}" title="Editar"><p>✏️Editar</p></a></h1>
+                <h1 class=description> <a href="/static/templates/user/ticket.html?id=${dataInfo[ticket].id}">${dataInfo[ticket].description}</a></h1>
             </div>
             `
         }
@@ -75,9 +75,31 @@ data.then(dataInfo => {
                 }
             }
         }
-        else{
+        else {
             const frame = document.querySelector(".filtered-tickets")
-            const answeredTickets=[]
+            const answeredTickets = []
+            for (let ticket = 0; ticket <= dataInfo.length - 1; ticket++) {
+                console.log("entrei no for")
+                if (dataInfo[ticket].type == "answer") {
+                    for (const ticketAnswered of dataInfo) {
+                        if (ticketAnswered["id"] === dataInfo[ticket].ticket_id) {
+                            answeredTickets.push(ticketAnswered["id"])
+                        }
+                    }
+                    break
+                }
+            }
+            for (const ticket of dataInfo) {
+                if (!answeredTickets.includes(ticket.id) && ticket["type"] === "new_ticket") {
+                    frame.innerHTML += `
+            <div class="ticket">
+                <h1 class=title> <a href="/static/templates/user/ticket.html?id=${ticket.id}">${ticket.title}</a> 
+                    <a href="/static/templates/user/edit-ticket.html?id=${ticket.id}" title="Editar"><p>✏️Editar</p></a></h1>
+                <h1 class=description> <a href="/static/templates/user/ticket.html?id=${ticket.id}">${ticket.description}</a></h1>
+            </div>
+            `
+                }
+            }
         }
-})
+    })
 })
