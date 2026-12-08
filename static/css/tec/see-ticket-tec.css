@@ -47,6 +47,7 @@ header{
     align-items: center;
     box-sizing: border-box;
     overflow-wrap: break-word;
+    color: #7d4698;
 }
 .description{
     font-size: 20px;
@@ -57,52 +58,81 @@ header{
     text-align: center;
     box-sizing: border-box;
     overflow-wrap: break-word;
+    text-align: justify;
+
+}
+.my-answer{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    width: fit-content;
+    max-width: 60vw;
+    align-items: self-end;
+}
+.my-answer-text{
+    display: flex;
+    flex-direction: column;
+    resize: none;
+    field-sizing: content;
+    padding: 10px;
+    border-radius: 10px;
+    max-width: 90vw;
+
+}
+ button{
+    width: 60px;
+    height: 40px;
+    border: none;
+    margin-top: 5px;
+    border-radius: 10px;
+    background-color: white;
+    transition: 1s;
+    color: #7d4698;
+    min-width: 60px;
+}
+button:hover{
+    background-color: #7d4698;
+    color: white;
+    width: 75px;
+    height: 45px;
+    font-size: 14px;
+}
+.user-answer{
+    font-size: 10px;
+    background-color: #9654b8;
+    color: white;
+    border-radius: 10px;
+    max-width: 90vw;
+    margin-bottom: 1vw;
+    flex-direction: row;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+    margin-top: 0.5vw;
+    margin-bottom: 0.5vw;
+    padding: 20px;
+    width: fit-content;
 
 }
 .answer{
     font-size: 10px;
-    background-color: #F8F9FA;
-    border-radius: 10px;
-    width: 90vw;
-    margin-bottom: 1vw;
-    flex-direction: row;
-    box-sizing: border-box;
-    overflow-wrap: break-word;
-    margin-top: 0.5vw;
-    margin-bottom: 0.5vw;
-    padding: 20px;
-}
-.my-answer-text{
-    resize: none;
-    field-sizing: content;
-    width: 90vw;
-    display: flex;
-    flex-direction: column;
-    padding: 20px;
-
-}
-button{
-    width: 80px;
-    height: 40px;
-    transition: 1s;
-    border: none;
-    margin-top: 5px;
-    border-radius: 5px;
-}
-button:hover{
-    background-color: rgb(163, 255, 72);
-}
-.user-answer{
-    font-size: 10px;
     background-color: #59316B;
     color: white;
     border-radius: 10px;
-    width: 90vw;
-    margin-bottom: 1vw;
-    flex-direction: row;
     box-sizing: border-box;
     overflow-wrap: break-word;
     margin-top: 0.5vw;
     margin-bottom: 0.5vw;
     padding: 20px;
+    width: fit-content;
+    
+}
+.frame-answers{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    margin-left: 5%;
+}
+
+.user-answer h1,.answer h1{
+    font-size: 18px;
 }
