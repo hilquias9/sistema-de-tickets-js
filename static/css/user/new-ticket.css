@@ -53,13 +53,19 @@ header{
 .new-ticket button{
     width: 25%;
     height: 40px;
-    transition: 1s;
     border: none;
     margin-top: 5px;
     border-radius: 10px;
+    background-color: white;
+    transition: 1s;
+    color: #7d4698;
 }
 .new-ticket button:hover{
-    background-color: rgb(163, 255, 72);
+    background-color: #7d4698;
+    color: white;
+    width: 27%;
+    height: 45px;
+    font-size: 14px;
 }
 label{
     margin: 5px;

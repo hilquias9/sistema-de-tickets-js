@@ -47,6 +47,7 @@ header{
     align-items: center;
     box-sizing: border-box;
     overflow-wrap: break-word;
+    color: #7d4698;
 }
 .description{
     font-size: 20px;
