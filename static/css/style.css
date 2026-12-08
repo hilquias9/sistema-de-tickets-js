@@ -98,3 +98,40 @@ form ::placeholder{
     background-color: #7d4698;
     color: white;
 }
+@media(max-width:480px){
+    .secao_login{
+        width: 200px;
+        height: 50px;
+    }
+    .secao_login h1{
+        font-size: 20px;
+    }
+    .secao_login input{
+        width: 70vw;
+        height: 20%;
+    }
+    .secao_login input::placeholder{
+        font-size: 12px;
+    }
+    .secao_logo img{
+        display: none;
+    }
+    .div_login .button{
+        height: 10vw;
+        width: 20vw;
+        font-size: 14px;
+    }
+    .users{
+        display: flex;
+        flex-direction: row;
+        width: 90vw;
+        box-sizing: border-box;
+        overflow-wrap: break-word;
+    }
+    .users h1{
+        font-size: 14px;
+    }
+    .users h2{
+        font-size: 12px;
+    }
+}
