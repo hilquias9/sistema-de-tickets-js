@@ -57,3 +57,21 @@ header{
     align-items: center;
     align-content: center;
 }
+@media(max-width:480px){
+    header{
+        height: 60px;
+    }
+    .sair{
+        height: 50px;
+    }
+    .sair p{
+        font-size: 12px;
+    }
+    .sair img{
+        width: 25px;
+        height: 25px;
+    }
+    .div-model-ticket h1{
+        font-size: 10px;
+    }
+}

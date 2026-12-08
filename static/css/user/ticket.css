@@ -143,6 +143,7 @@ button:hover{
         max-width: 300px;
         align-items: flex-end;
         margin: 10px;
+        margin-bottom: 20px;
     }
     .my-answer textarea{
         max-width: 200px;
