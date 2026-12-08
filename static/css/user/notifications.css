@@ -70,3 +70,14 @@ header{
 .read-notification:hover{
     box-shadow: 0px 2.5px 5px 5px #7d4698;
 }
+
+@Media(max-width:480px){
+    .unread-notification{
+        min-width: 300px;
+        max-width: 300px;
+    }
+    .read-notification{
+        min-width: 300px;
+        max-width: 300px;
+    }
+}
