@@ -61,24 +61,36 @@ header{
 .send-button{
     width: 100px;
     height: 40px;
-    transition: 1s;
-    border: none;
-    margin-top: 1px;
-    text-align: center;
-}
-.send-button:hover{
-    background-color: rgb(163, 255, 72);
-}
-.delete-button{
-    text-align: center;
-    width: 100px;
-    height: 40px;
-    transition: 1s;
     border: none;
     margin-top: 5px;
+    border-radius: 10px;
+    background-color: white;
+    transition: 1s;
+    color: #7d4698;
+}
+.send-button:hover{
+    background-color: #7d4698;
+    color: white;
+    width: 110px;
+    height: 45px;
+    font-size: 14px;
+}
+.delete-button{
+    width: 100px;
+    height: 40px;
+    border: none;
+    margin-top: 5px;
+    border-radius: 10px;
+    background-color: white;
+    transition: 1s;
+    color: #7d4698;
 }
 .delete-button:hover{
     background-color: red;
+    color: white;
+    width: 110px;
+    height: 45px;
+    font-size: 14px;
 }
 label{
     margin: 5px;
