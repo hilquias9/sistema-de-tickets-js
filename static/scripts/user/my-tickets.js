@@ -7,6 +7,7 @@ async function getData() {
 
 const data = getData()
 data.then(dataInfo => {
+    const selectFilter = document.getElementById("filter")
     const frame = document.querySelector(".filtered-tickets")
     for (const ticket of dataInfo) {
         if (ticket["type"] == "new_ticket") {
@@ -20,11 +21,10 @@ data.then(dataInfo => {
             `
         }
     }
-    const selectFilter = document.getElementById("filter")
     selectFilter.addEventListener("change", (event) => {
         const selectValue = event.target.value
         const filteredTickets = document.querySelector(".filtered-tickets")
-        filteredTickets.innerHTML=""
+        filteredTickets.innerHTML = ""
         if (selectValue === "newest") {
             for (let ticket = dataInfo.length - 1; ticket >= 0; ticket--) {
                 console.log("entrei no for")
@@ -39,19 +39,45 @@ data.then(dataInfo => {
                 }
             }
         }
-        else if(selectValue==="old"){
-            for (let ticket = 0; ticket <= dataInfo.length; ticket++) {
+        else if (selectValue === "answered") {
+            for (let ticket = 0; ticket <= dataInfo.length - 1; ticket++) {
                 console.log("entrei no for")
-                if (dataInfo[ticket].type == "new_ticket") {
-                    filteredTickets.innerHTML += `
-                                <div class="ticket">
-                <h1 class=title> <a href="/static/templates/user/ticket.html?id=${dataInfo[ticket].id}">${dataInfo[ticket].title}</a> 
-                    <a href="/static/templates/user/edit-ticket.html?id=${dataInfo[ticket].id}" title="Editar"><p>✏️Editar</p></a></h1>
-                <h1 class=description> <a href="/static/templates/user/ticket.html?id=${dataInfo[ticket].id}">${dataInfo[ticket].description}</a></h1>
+                if (dataInfo[ticket].type == "answer") {
+                    for (const ticketAnswered of dataInfo) {
+                        if (ticketAnswered["id"] === dataInfo[ticket].ticket_id) {
+                            filteredTickets.innerHTML += `
+                                    <div class="ticket">
+                    <h1 class=title> <a href="/static/templates/user/ticket.html?id=${ticketAnswered["id"]}">${ticketAnswered["title"]}</a> 
+                        <a href="/static/templates/user/edit-ticket.html?id=${ticketAnswered["id"]}" title="Editar"><p>✏️Editar</p></a></h1>
+                    <h1 class=description> <a href="/static/templates/user/ticket.html?id=${ticketAnswered["id"]}">${ticketAnswered["description"]}</a></h1>
+                </div>
+                `
+
+                        }
+
+                    }
+                    break
+                }
+            }
+        }
+        else if (selectValue === "old") {
+            const frame = document.querySelector(".filtered-tickets")
+            for (const ticket of dataInfo) {
+                if (ticket["type"] == "new_ticket") {
+                    console.log(ticket)
+                    frame.innerHTML += `
+            <div class="ticket">
+                <h1 class=title> <a href="/static/templates/user/ticket.html?id=${ticket.id}">${ticket.title}</a> 
+                    <a href="/static/templates/user/edit-ticket.html?id=${ticket.id}" title="Editar"><p>✏️Editar</p></a></h1>
+                <h1 class=description> <a href="/static/templates/user/ticket.html?id=${ticket.id}">${ticket.description}</a></h1>
             </div>
             `
                 }
             }
         }
-    })
+        else{
+            const frame = document.querySelector(".filtered-tickets")
+            const answeredTickets=[]
+        }
+})
 })
