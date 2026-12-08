@@ -12,10 +12,12 @@ data.then(dataInfo=>{
         if (ticket["type"]=="new_ticket"){
             console.log(ticket)
             frame.innerHTML+=`
-            <div class="ticket">
-                <h1 class=title> <a href="/static/templates/tec/see-ticket-tec.html?id=${ticket.id}">${ticket.title}</a></h1>
-                <h1 class=description> ${ticket.description}</h1>
-            </div>
+            <a href="/static/templates/tec/see-ticket-tec.html?id=${ticket.id}">
+                <div class="ticket">
+                    <h1 class=title> ${ticket.title}</h1>
+                    <h1 class=description> ${ticket.description}</h1>
+                </div>
+            </a>
             `
         }
     } 
