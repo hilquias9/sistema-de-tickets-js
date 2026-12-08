@@ -99,6 +99,18 @@ button:hover{
 }
 .user-answer{
     font-size: 10px;
+    background-color: #59316B;
+    color: white;
+    border-radius: 10px;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+    margin-top: 0.5vw;
+    margin-bottom: 0.5vw;
+    padding: 20px;
+    width: fit-content;
+}
+.answer{
+    font-size: 10px;
     background-color: #9654b8;
     color: white;
     border-radius: 10px;
@@ -111,20 +123,6 @@ button:hover{
     margin-bottom: 0.5vw;
     padding: 20px;
     width: fit-content;
-
-}
-.answer{
-    font-size: 10px;
-    background-color: #59316B;
-    color: white;
-    border-radius: 10px;
-    box-sizing: border-box;
-    overflow-wrap: break-word;
-    margin-top: 0.5vw;
-    margin-bottom: 0.5vw;
-    padding: 20px;
-    width: fit-content;
-    
 }
 .frame-answers{
     display: flex;
