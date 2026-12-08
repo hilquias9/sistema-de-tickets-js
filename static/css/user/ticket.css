@@ -73,7 +73,7 @@ header{
     flex-direction: column;
     resize: none;
     field-sizing: content;
-    padding: 20px;
+    padding: 10px;
     border-radius: 10px;
     max-width: 90vw;
 
@@ -97,7 +97,7 @@ button:hover{
 }
 .user-answer{
     font-size: 10px;
-    background-color: #59316B;
+    background-color: #9654b8;
     color: white;
     border-radius: 10px;
     max-width: 90vw;
@@ -109,6 +109,7 @@ button:hover{
     margin-bottom: 0.5vw;
     padding: 20px;
     width: fit-content;
+
 }
 .answer{
     font-size: 10px;
@@ -121,10 +122,15 @@ button:hover{
     margin-bottom: 0.5vw;
     padding: 20px;
     width: fit-content;
+    
 }
 .frame-answers{
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     margin-left: 5%;
+}
+
+.user-answer h1,.answer h1{
+    font-size: 18px;
 }
