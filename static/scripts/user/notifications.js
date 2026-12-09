@@ -19,6 +19,7 @@ const execute= getNotifications()
 execute.then(data=>{
     for (let i=data.length-1;i>=0;i--){
         if(data[i]["tag"]==="unread"){
+            console.log(data[i]["title"])
             frame.innerHTML+=`
             <div class="unread-notification">
             <a href="../../templates/user/ticket.html?id=${data[i]["ticket_id"]}&notification=${data[i]["notification_id"]}">

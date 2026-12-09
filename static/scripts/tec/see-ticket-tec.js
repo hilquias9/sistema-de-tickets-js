@@ -19,6 +19,7 @@ async function getAnswer() {
                 <h1 class="description">${info["description"]}</h1>
             </div>
             `
+            ticketTitle=info["title"]
         }
         if(info["type"]==="answer"&&info["ticket_id"]===ticketId&&info["username"]==="Técnico"){
             frameAnswers.innerHTML+=`
