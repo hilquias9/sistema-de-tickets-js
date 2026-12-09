@@ -20,5 +20,7 @@ execute.then(data=>{
             counter+=1
         }
     }
-    notificationNumber.textContent=`${notificationNumber.textContent} (${counter})`
+    if(counter>0){
+        notificationNumber.textContent=`${notificationNumber.textContent} (${counter})`
+    }
 })
