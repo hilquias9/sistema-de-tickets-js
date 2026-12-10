@@ -7,10 +7,12 @@ async function getData() {
 
 const data= getData()
 data.then(dataInfo=>{
+    let counter=0
     const frame=document.querySelector(".frame")
     for (const ticket of dataInfo){
         if (ticket["type"]=="new_ticket"){
             console.log(ticket)
+            counter+=1
             frame.innerHTML+=`
             <a href="../../templates/tec/see-ticket-tec.html?id=${ticket.id}">
                 <div class="ticket">
@@ -21,4 +23,11 @@ data.then(dataInfo=>{
             `
         }
     } 
+    if(counter==0){
+                    frame.innerHTML += `
+            <div class="ticket-not-found">
+                <h1> Nenhum tíquete foi encontrado!</h1> 
+            </div>
+            `
+    }
 })
