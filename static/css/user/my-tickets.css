@@ -111,6 +111,22 @@ p{
     font-size: 14px;
     
 }
+.ticket-not-found{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 25vw;
+    height: 100px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    color: #7d4698;
+    overflow-y: auto;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+    text-align: center;
+}
+
 
 @media(max-width:480px){
     .filtered-tickets{
@@ -128,6 +144,16 @@ p{
         background-color: #333a41;
     }
     .ticket{
+        background-color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        width: 300px;
+        max-width: 300px;
+    }
+    .ticket-not-found{
         background-color: white;
         display: flex;
         flex-direction: column;
