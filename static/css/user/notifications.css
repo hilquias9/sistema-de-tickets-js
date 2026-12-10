@@ -70,6 +70,22 @@ header{
 .read-notification:hover{
     box-shadow: 0px 2.5px 5px 5px #7d4698;
 }
+.notification-not-found{
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 25vw;
+    height: 100px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    color: #7d4698;
+    overflow-y: auto;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+    text-align: center;
+}
 
 @Media(max-width:480px){
     .unread-notification{
@@ -78,6 +94,16 @@ header{
     }
     .read-notification{
         min-width: 300px;
+        max-width: 300px;
+    }
+    .notification-not-found{
+        background-color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        width: 300px;
         max-width: 300px;
     }
 }
